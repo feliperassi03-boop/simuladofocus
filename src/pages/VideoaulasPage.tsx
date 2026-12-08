@@ -8,6 +8,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 import { useToast } from "@/hooks/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CheckCircle2, Circle, FileDown, FileText, Folder, Loader2, PlayCircle, Send, MessageCircleQuestion } from "lucide-react";
+import LessonDownloadButton from "@/components/LessonDownloadButton";
 
 type Module = { id: string; title: string; description: string | null; sort_order: number };
 type Lesson = { id: string; module_id: string; title: string; description: string | null; video_path: string; pdf_path: string | null; pdf_name: string | null; sort_order: number };
@@ -162,6 +163,7 @@ export default function VideoaulasPage() {
                 {current.description && <p className="text-muted-foreground mt-1 whitespace-pre-wrap break-words">{current.description}</p>}
               </div>
               <div className="flex gap-2 flex-wrap">
+                <LessonDownloadButton videoPath={current.video_path} title={current.title} />
                 {current.pdf_path && (
                   <Button variant="outline" size="sm" onClick={() => downloadPdf(current)}>
                     <FileDown className="w-4 h-4 mr-1" /> {current.pdf_name || "Material PDF"}
