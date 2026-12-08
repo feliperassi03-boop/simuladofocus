@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import LessonDownloadButton from "@/components/LessonDownloadButton";
 import { Plus, Trash2, Upload, Send, FileUp, FileText, Folder, Pencil, Check, X } from "lucide-react";
 
 type Module = { id: string; title: string; sort_order: number };
@@ -244,6 +245,7 @@ export default function VideoaulasTab() {
                     <>
                       <span className="break-words">{l.title}{l.pdf_path ? " · PDF" : ""}</span>
                       <span className="flex items-center gap-0.5 shrink-0">
+                        <LessonDownloadButton videoPath={l.video_path} title={l.title} iconOnly />
                         <Button
                           size="icon"
                           variant="ghost"

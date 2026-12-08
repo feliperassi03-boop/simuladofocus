@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 interface LessonDownloadButtonProps {
   videoPath: string;
   title: string;
+  iconOnly?: boolean;
 }
 
 function downloadFileName(videoPath: string, title: string) {
@@ -16,7 +17,7 @@ function downloadFileName(videoPath: string, title: string) {
   return `${safeTitle}.${extension}`;
 }
 
-export default function LessonDownloadButton({ videoPath, title }: LessonDownloadButtonProps) {
+export default function LessonDownloadButton({ videoPath, title, iconOnly = false }: LessonDownloadButtonProps) {
   const { isAdmin } = useAuth();
   const { toast } = useToast();
   const [downloading, setDownloading] = useState(false);
@@ -54,9 +55,16 @@ export default function LessonDownloadButton({ videoPath, title }: LessonDownloa
   };
 
   return (
-    <Button variant="outline" size="sm" onClick={downloadLesson} disabled={downloading}>
-      {downloading ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Download className="w-4 h-4 mr-1" />}
-      {downloading ? "Preparando download..." : "Baixar videoaula"}
+    <Button
+      variant={iconOnly ? "ghost" : "outline"}
+      size={iconOnly ? "icon" : "sm"}
+      onClick={downloadLesson}
+      disabled={downloading}
+      aria-label={iconOnly ? `Baixar videoaula ${title}` : undefined}
+      title={iconOnly ? "Baixar videoaula" : undefined}
+    >
+      {downloading ? <Loader2 className={`w-4 h-4 animate-spin${iconOnly ? "" : " mr-1"}`} /> : <Download className={`w-4 h-4${iconOnly ? "" : " mr-1"}`} />}
+      {!iconOnly && (downloading ? "Preparando download..." : "Baixar videoaula")}
     </Button>
   );
 }

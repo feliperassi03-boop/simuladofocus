@@ -34,6 +34,15 @@ describe("lesson download permission", () => {
     expect(screen.getByRole("button", { name: "Baixar videoaula" })).toBeInTheDocument();
   });
 
+  it("keeps the admin icon-only action inaccessible to students", () => {
+    const { container, rerender } = render(<LessonDownloadButton videoPath="videos/aula.mp4" title="Aula de teste" iconOnly />);
+    expect(container).toBeEmptyDOMElement();
+
+    mocks.isAdmin = true;
+    rerender(<LessonDownloadButton videoPath="videos/aula.mp4" title="Aula de teste" iconOnly />);
+    expect(screen.getByRole("button", { name: "Baixar videoaula Aula de teste" })).toBeInTheDocument();
+  });
+
   it("requests a short-lived URL that downloads the lesson with its title", async () => {
     mocks.isAdmin = true;
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});

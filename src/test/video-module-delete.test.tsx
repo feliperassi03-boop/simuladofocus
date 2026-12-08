@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   removed: false,
 }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
+vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ isAdmin: true }) }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {
   from: (table: string) => ({
     select: () => {
@@ -34,7 +35,12 @@ async function openConfirmation() {
   fireEvent.click(await screen.findByRole("button", { name: "Excluir módulo Módulo temporário" }));
 }
 
-describe("video module deletion", () => {
+describe("video module administration", () => {
+  it("offers the download action for each lesson to administrators", async () => {
+    render(<VideoaulasTab />);
+    expect(await screen.findByRole("button", { name: "Baixar videoaula Aula temporária" })).toBeInTheDocument();
+  });
+
   it("does not delete anything when confirmation is cancelled", async () => {
     await openConfirmation();
     fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
