@@ -92,6 +92,13 @@
       "when": 1794337508869,
       "tag": "0012_tighten_content_read_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796735306423,
+      "tag": "0013_validate_public_simulado_signups",
+      "breakpoints": true
     }
   ]
 }
