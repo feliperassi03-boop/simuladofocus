@@ -1,5 +1,7 @@
 # Roadmap
 
+- Concluído: painel de Assinaturas exibe os 14 cadastros anteriores à InfinitePay com nome, e-mail, CPF, celular, endereço e data, separados das assinaturas e sem indicar pagamento. Quatro testes passaram; lista real conferida como administrador no computador e celular. Falta publicar.
+
 - Concluído: lixeiras de videoaulas usam confirmação no aplicativo, exibem erros e confirmam a exclusão antes de remover mídia; cancelamento e exclusão conferidos como administrador com módulo temporário e ausência após recarregar, janela móvel conferida sem apagar conteúdo existente; quatro testes passaram. Falta publicar.
 
 - Concluído: botão Adicionar questões em provas existentes, inclusive TEA/TSA 2 FASE, com busca e seleção em lote; preserva questões atuais e evita duplicatas. Inclusões e leitura de volta conferidas como administrador numa prova temporária removida ao final; celular/desktop conferidos, sete testes passaram. Contagens paginadas corrigidas; falta publicar.

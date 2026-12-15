@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Trash2 } from "lucide-react";
+import CheckoutPreRegistrations from "@/components/admin/CheckoutPreRegistrations";
 
 const STATUSES = ["pendente", "ativo", "atrasado", "cancelado", "estornado"] as const;
 type Status = (typeof STATUSES)[number];
@@ -57,6 +58,8 @@ export default function AssinaturasTab() {
 
   return (
     <div className="space-y-6">
+      <CheckoutPreRegistrations />
+
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-2"><CardTitle className="font-display">Nova assinatura</CardTitle><a href="#/planos"><Button variant="outline" size="sm">Abrir página de planos (teste)</Button></a></CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2">
