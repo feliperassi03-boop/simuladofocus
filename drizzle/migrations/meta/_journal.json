@@ -99,6 +99,13 @@
       "when": 1796735306423,
       "tag": "0013_validate_public_simulado_signups",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797341342749,
+      "tag": "0014_deprecate_assinaturas_asaas_columns",
+      "breakpoints": true
     }
   ]
 }

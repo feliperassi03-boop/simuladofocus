@@ -15,10 +15,10 @@ const STATUSES = ["pendente", "ativo", "atrasado", "cancelado", "estornado"] as 
 type Status = (typeof STATUSES)[number];
 type Row = {
   id: string; aluno_nome: string; aluno_email: string | null; plano: string; status: Status;
-  data_expiracao: string | null; asaas_customer_id: string | null; asaas_subscription_id: string | null;
+  data_expiracao: string | null;
 };
 
-const empty = { aluno_nome: "", aluno_email: "", plano: "", status: "pendente" as Status, data_expiracao: "", asaas_customer_id: "", asaas_subscription_id: "" };
+const empty = { aluno_nome: "", aluno_email: "", plano: "", status: "pendente" as Status, data_expiracao: "" };
 
 export default function AssinaturasTab() {
   const { toast } = useToast();
@@ -36,7 +36,6 @@ export default function AssinaturasTab() {
     const { error } = await supabase.from("assinaturas").insert({
       aluno_nome: form.aluno_nome.trim(), aluno_email: form.aluno_email.trim() || null, plano: form.plano.trim(),
       status: form.status, data_expiracao: form.data_expiracao || null,
-      asaas_customer_id: form.asaas_customer_id.trim() || null, asaas_subscription_id: form.asaas_subscription_id.trim() || null,
     });
     if (error) return toast({ title: "Erro", description: error.message, variant: "destructive" });
     setForm(empty);
@@ -61,7 +60,7 @@ export default function AssinaturasTab() {
       <CheckoutPreRegistrations />
 
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-2"><CardTitle className="font-display">Nova assinatura</CardTitle><a href="#/planos"><Button variant="outline" size="sm">Abrir página de planos (teste)</Button></a></CardHeader>
+        <CardHeader><CardTitle className="font-display">Nova assinatura</CardTitle></CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2">
           <div><Label>Nome do aluno</Label><Input value={form.aluno_nome} onChange={f("aluno_nome")} /></div>
           <div><Label>E-mail do aluno</Label><Input type="email" value={form.aluno_email} onChange={f("aluno_email")} /></div>
@@ -74,8 +73,6 @@ export default function AssinaturasTab() {
             </Select>
           </div>
           <div><Label>Data de expiração</Label><Input type="date" value={form.data_expiracao} onChange={f("data_expiracao")} /></div>
-          <div><Label>ID do cliente no Asaas</Label><Input value={form.asaas_customer_id} onChange={f("asaas_customer_id")} placeholder="cus_..." /></div>
-          <div><Label>ID da assinatura no Asaas</Label><Input value={form.asaas_subscription_id} onChange={f("asaas_subscription_id")} placeholder="sub_..." /></div>
           <div className="flex items-end"><Button onClick={add}><Plus className="w-4 h-4 mr-1" /> Adicionar</Button></div>
         </CardContent>
       </Card>
@@ -87,11 +84,11 @@ export default function AssinaturasTab() {
             <TableHeader>
               <TableRow>
                 <TableHead>Aluno</TableHead><TableHead>Plano</TableHead><TableHead>Status</TableHead>
-                <TableHead>Expiração</TableHead><TableHead>Cliente Asaas</TableHead><TableHead>Assinatura Asaas</TableHead><TableHead />
+                <TableHead>Expiração</TableHead><TableHead />
               </TableRow>
             </TableHeader>
             <TableBody>
-              {rows.length === 0 && <TableRow><TableCell colSpan={7} className="text-muted-foreground">Nenhuma assinatura ainda.</TableCell></TableRow>}
+              {rows.length === 0 && <TableRow><TableCell colSpan={5} className="text-muted-foreground">Nenhuma assinatura ainda.</TableCell></TableRow>}
               {rows.map((r) => (
                 <TableRow key={r.id}>
                   <TableCell><div className="font-medium">{r.aluno_nome || "—"}</div><div className="text-xs text-muted-foreground">{r.aluno_email}</div></TableCell>
@@ -103,8 +100,6 @@ export default function AssinaturasTab() {
                     </Select>
                   </TableCell>
                   <TableCell>{r.data_expiracao ? new Date(r.data_expiracao + "T12:00:00").toLocaleDateString("pt-BR") : "—"}</TableCell>
-                  <TableCell className="font-mono text-xs">{r.asaas_customer_id || "—"}</TableCell>
-                  <TableCell className="font-mono text-xs">{r.asaas_subscription_id || "—"}</TableCell>
                   <TableCell><Button size="icon" variant="ghost" onClick={() => remove(r.id)}><Trash2 className="w-4 h-4" /></Button></TableCell>
                 </TableRow>
               ))}

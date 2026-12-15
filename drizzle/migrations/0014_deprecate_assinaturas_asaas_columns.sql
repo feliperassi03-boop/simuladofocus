@@ -1,0 +1,2 @@
+COMMENT ON COLUMN public.assinaturas.asaas_customer_id IS 'DEPRECATED: o painel de Assinaturas não exibe nem preenche mais este campo; mantido apenas como histórico de compras antigas do Asaas.';
+COMMENT ON COLUMN public.assinaturas.asaas_subscription_id IS 'DEPRECATED: o painel de Assinaturas não exibe nem preenche mais este campo; mantido apenas como histórico de compras antigas do Asaas.';
